@@ -66,6 +66,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .try{display:flex;flex-wrap:wrap;gap:8px}.try button{height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--head);font-weight:600}
 .song{padding:18px 16px 14px}.song p{margin:0}.song .nm{font:700 26px/1.1 "Barlow Semi Condensed",sans-serif}.song .by{color:var(--sub);margin-top:3px}
 .ask{display:block;width:100%;min-height:56px;border:0;border-bottom:1px solid var(--line);background:var(--head);text-align:left;padding:10px 16px;font-weight:600;overflow-wrap:anywhere}
+.ask small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
 .set{margin:0;padding:0;list-style:none}.set li{border-bottom:1px solid var(--line)}
 .set li>*{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;width:100%;padding:10px 16px;border:0;background:none;text-align:left;min-height:64px}
 .set b{font:700 34px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}.set b small{display:block;font:500 14px/1.2 Barlow,sans-serif;color:var(--sub);margin-bottom:3px}
@@ -127,6 +128,133 @@ const RHYTHMS=[
 ['Indian',"BHANGRA^punjabi|DADRA|GARBA^gujarati navratri|KEHARWA^kaherva|TEEN TAAL^teental tabla|DANDIYA^gujarati navratri|BHAJAN^devotional meditation|INDIAN POP 1^bollywood|INDIAN POP 2^bollywood|INDIAN POP 3^bollywood|INDIAN POP 4^bollywood|QAWWALI^sufi devotional|KERALA|RAJASTHANI"],
 ['World',"COUNTRY BALLAD~American^slow|BLUEGRASS~American^country banjo folk|DIXIE~American^dixieland new orleans jazz|TEX-MEX~American^texmex tejano|FAST GOSPEL~American^church|HAWAIIAN~American^island hula|RUSSIAN CHANSON~Eastern European|ADANI~Arabic^middle east|JIANGNAN~Chinese^china|DONGBEIYANGGE~Chinese^china|JINGJU~Chinese^china opera beijing|HUANGMEIXI~Chinese^china opera|MIAOZU~Chinese^china|XINJIANG~Chinese^china|DANGDUT~Indonesian"],
 ['Various',"CHRISTMAS WALTZ^holiday xmas 3/4 three|STRING QUARTET^classical"],['Piano rhythms',"ARPEGGIO^solo piano ballad|WALTZ 2^3/4 three solo piano"]];
+// Popular songs: title | artist | key | beats per minute | rhythm number, 0 for none | tone number and part, best first | extra search words
+const POPULAR=`A Thousand Years|Christina Perri|Bb major|139|20|1 Piano;101 Strings;92 Cello|movie twilight wedding
+Africa|Toto|A major|93|3|137 Synth brass riff;33 Marimba-style riff;159 Flute solo|80s
+All I Want for Christmas Is You|Mariah Carey|G major|150|16|2 Piano;37 Bells;114 Backing voices|holiday xmas
+All of Me|John Legend|Ab major|60|6|1 Piano
+Another One Bites the Dust|Queen|E minor|110|12|80 Bass riff;71 Guitar
+Anti-Hero|Taylor Swift|E major|97|12|210 Synth chords;84 Bass
+As It Was|Harry Styles|A major|174|1|210 Synth riff;37 Bells;80 Bass
+Axel F|Harold Faltermeyer|F minor|117|12|169 Synth melody;84 Bass;33 Marimba|movie beverly hills cop crazy frog 80s
+Bad Guy|Billie Eilish|G minor|135|10|88 Bass line;166 Synth hook
+Beat It|Michael Jackson|Eb minor|139|17|75 Guitar riff;84 Synth bass
+Beautiful Things|Benson Boone|Bb major|105|20|71 Guitar;75 Loud guitar;2 Piano
+Believer|Imagine Dragons|Bb minor|125|18|86 Heavy bass;2 Piano;114 Voices
+Billie Jean|Michael Jackson|F# minor|117|12|80 Bass line;210 Synth chords;101 Strings
+Birds of a Feather|Billie Eilish|D major|105|14|210 Synth chords;71 Guitar;80 Bass
+Blinding Lights|The Weeknd|F minor|171|1|169 Synth riff;212 Synth chords;84 Bass|80s
+Bohemian Rhapsody|Queen|Bb major|72|8|2 Piano;114 Opera voices;75 Guitar solo
+Boulevard of Broken Dreams|Green Day|F minor|83|17|66 Guitar;75 Loud guitar;2 Piano
+Can You Feel the Love Tonight|Elton John, The Lion King|Bb major|61|8|1 Piano;101 Strings;114 Choir|movie disney kids
+Circles|Post Malone|C major|120|14|66 Guitar;80 Bass;208 Pad
+Clocks|Coldplay|Eb major|131|1|3 Piano riff;110 Synth strings;80 Bass
+Counting Stars|OneRepublic|C# minor|122|1|66 Guitar;2 Piano;80 Bass
+Cruel Summer|Taylor Swift|A major|170|1|212 Synth chords;84 Bass;116 Voices
+Dancing Queen|ABBA|A major|101|12|3 Piano;101 Strings;116 Voices
+Demons|Imagine Dragons|Eb major|90|14|2 Piano;101 Strings;114 Choir
+Don't Start Now|Dua Lipa|B minor|124|12|80 Bass line;110 Disco strings;5 Piano
+Don't Stop Believin'|Journey|E major|119|15|3 Piano riff;75 Guitar;80 Bass
+Drivers License|Olivia Rodrigo|Bb major|72|6|6 Piano;114 Voices;208 Pad
+Dynamite|BTS|C# minor|114|12|71 Guitar;130 Horns;80 Bass|kpop k-pop
+Enter Sandman|Metallica|E minor|123|17|76 Guitar riff;71 Clean intro;81 Bass|metal
+Every Breath You Take|The Police|Ab major|117|1|73 Guitar riff;101 Strings;80 Bass
+Eye of the Tiger|Survivor|C minor|109|17|75 Guitar riff;2 Piano|movie rocky
+Faded|Alan Walker|Eb minor|90|10|5 Piano;199 Lead;240 Pad
+Firework|Katy Perry|Ab major|124|10|101 Strings;212 Synth chords;84 Bass
+Fix You|Coldplay|Eb major|69|8|56 Organ intro;71 Guitar riff;2 Piano
+Flowers|Miley Cyrus|A minor|118|12|80 Bass line;101 Strings;71 Guitar
+Fly Me to the Moon|Frank Sinatra|C major|119|21|130 Big band;2 Piano;155 Flute
+Free Fallin'|Tom Petty|F major|84|2|67 Guitar;80 Bass
+Golden|HUNTR/X, KPop Demon Hunters|G major|123|10|212 Synth chords;101 Strings;84 Bass|movie kpop k-pop kids
+Hallelujah|Leonard Cohen and Jeff Buckley|C major|56|9|71 Guitar;56 Organ;114 Choir
+Happy|Pharrell Williams|F minor|160|16|15 Keys;80 Bass;114 Gospel voices|movie despicable me minions
+He's a Pirate|Pirates of the Caribbean|D minor|200|0|101 String melody;127 Horns;96 Low strings|movie
+Hedwig's Theme|John Williams, Harry Potter|E minor||27|35 Celesta melody;107 Strings;127 French horn|movie
+Hello|Adele|F minor|79|6|6 Piano chords;102 Strings in the chorus;114 Backing voices
+Here Comes the Sun|The Beatles|A major|129|2|66 Guitar riff;206 Synth swell;101 Strings
+Hey Jude|The Beatles|F major|74|8|2 Piano chords;101 Strings at the end;80 Bass
+Hotel California|Eagles|B minor|74|3|67 12-string intro;74 Guitar solo;80 Bass
+How Far I'll Go|Auli'i Cravalho, Moana|E major|82|14|2 Piano;101 Strings;33 Marimba|movie disney kids
+I Want You Back|The Jackson 5|Ab major|98|16|2 Piano;80 Bass line;101 Strings
+I Will Survive|Gloria Gaynor|A minor|117|12|2 Piano;101 Strings;80 Bass
+I'm Yours|Jason Mraz|B major|76|42|65 Guitar;43 Organ;80 Bass
+Imagine|John Lennon|C major|76|8|6 Piano chords;102 Strings
+In the End|Linkin Park|Eb minor|105|17|3 Piano riff;76 Guitar;110 Synth strings
+Jolene|Dolly Parton|C# minor|111|59|66 Guitar;89 Fiddle|country
+Jump|Van Halen|C major|130|17|139 Synth riff;75 Guitar solo|80s
+Just the Way You Are|Bruno Mars|F major|109|14|2 Piano;208 Pad;88 Bass
+Last Christmas|Wham!|D major|108|14|210 Synth chords;37 Bells;84 Bass|holiday xmas 80s
+Lean on Me|Bill Withers|C major|75|8|2 Piano chords;43 Organ;114 Voices
+Let It Be|The Beatles|C major|72|8|2 Piano chords;43 Organ solo;114 Choir
+Let It Go|Idina Menzel, Frozen|Ab major|137|15|1 Piano;101 Strings;35 Icy sparkle|movie disney kids
+Levels|Avicii|C# minor|126|10|199 Dance lead;5 Piano;202 Bass
+Levitating|Dua Lipa|B minor|103|12|80 Bass line;110 Disco strings;71 Guitar
+Love Story|Taylor Swift|D major|119|15|262 Banjo;66 Guitar;89 Fiddle|country
+Megalovania|Toby Fox, Undertale|D minor|120|17|166 Lead;75 Guitar;85 Bass|video game sans
+Mission: Impossible Theme|Lalo Schifrin|G minor|168|0|155 Flute melody;130 Brass;80 Bass riff|movie spy
+Mr. Brightside|The Killers|Db major|148|17|74 Guitar riff;210 Synth;81 Bass
+My Heart Will Go On|Celine Dion|E major|99|8|159 Whistle melody;101 Strings;206 Pad|movie titanic
+Numb|Linkin Park|F# minor|110|17|169 Synth riff;76 Guitar;2 Piano
+Ocean Eyes|Billie Eilish|E major|72|6|208 Soft pad;21 Keys;116 Airy voices
+Old Town Road|Lil Nas X|G# minor|68|13|262 Banjo riff;88 Bass|country
+Party in the U.S.A.|Miley Cyrus|F# major|96|14|71 Guitar riff;84 Synth bass
+Perfect|Ed Sheeran|Ab major|63|9|71 Guitar;101 Strings;1 Solo piano version|wedding
+Piano Man|Billy Joel|C major|178|26|2 Piano;63 Harmonica;61 Accordion
+Radioactive|Imagine Dragons|B minor|136|17|84 Growling bass;66 Guitar;114 Voices
+Respect|Aretha Franklin|C major|115|16|130 Horns;2 Piano;145 Sax solo
+Ride|Twenty One Pilots|Gb major|75|42|43 Organ chops;80 Bass;166 Synth
+River Flows in You|Yiruma|A major|65|0|1 Piano;6 Softer piano
+Roar|Katy Perry|Bb major|90|14|3 Piano;74 Guitar;210 Synth
+Rocket Man|Elton John|Bb major|68|8|2 Piano;206 Synth;115 Backing voices
+Rolling in the Deep|Adele|C minor|105|17|3 Chorus piano;66 Verse guitar;80 Bass
+September|Earth, Wind and Fire|A major|126|12|130 Horns;71 Guitar;80 Bass
+Seven Nation Army|The White Stripes|E minor|124|17|81 Bass riff;76 Chorus guitar
+Shake It Off|Taylor Swift|G major|160|1|149 Baritone sax;130 Horns;51 Organ
+Shallow|Lady Gaga and Bradley Cooper|G major|96|15|66 Guitar;2 Piano;101 Strings|movie
+Shape of You|Ed Sheeran|C# minor|96|13|33 Marimba riff;73 Muted guitar;88 Bass
+Smells Like Teen Spirit|Nirvana|F minor|117|17|76 Guitar riff;72 Verse guitar;81 Bass
+Smoke on the Water|Deep Purple|G minor|112|17|75 Guitar riff;51 Organ;81 Bass
+Someone Like You|Adele|A major|68|6|1 Rolling piano;102 Soft strings
+Something Just Like This|The Chainsmokers and Coldplay|D major|103|10|201 Synth riff;2 Piano;202 Bass
+Somewhere Over the Rainbow|Israel Kamakawiwo'ole|C major|85|64|65 Ukulele-style guitar;163 Whistle|hawaiian calm
+Stand by Me|Ben E. King|A major|118|2|79 Bass line;101 Strings
+Star Wars Main Theme|John Williams|Bb major|108|31|130 Brass melody;101 Strings;127 French horn|movie
+Stayin' Alive|Bee Gees|F minor|104|12|73 Guitar riff;101 Strings;80 Bass
+Stranger Things Theme|Kyle Dixon and Michael Stein|C major|84|0|210 Synth arpeggio;84 Bass;222 Pad|tv scary
+Stressed Out|Twenty One Pilots|A minor|85|13|15 Keys;85 Bass;166 Synth hook
+Sunflower|Post Malone and Swae Lee|D major|90|13|20 Keys;208 Pad;88 Bass|movie spider-man spiderman
+Super Mario Bros. Theme|Koji Kondo|C major|100|0|166 Melody;167 Harmony;85 Bass|video game nintendo kids
+Superstition|Stevie Wonder|Eb minor|100|3|24 Clavinet riff;130 Horns;84 Bass|funk
+Sweden|C418, Minecraft|D major||0|6 Piano;208 Soft pad|video game calm
+Sweet Child O' Mine|Guns N' Roses|Db major|125|17|74 Guitar riff;76 Rhythm guitar
+Sweet Dreams|Eurythmics|C minor|126|1|169 Synth riff;110 Synth strings;84 Bass|80s
+Sweet Home Alabama|Lynyrd Skynyrd|D major|98|17|71 Guitar riff;8 Piano;80 Bass
+Take Five|Dave Brubeck|Eb minor|172|0|141 Sax melody;2 Piano vamp;79 Bass
+Take Me Home, Country Roads|John Denver|A major|82|59|66 Guitar;262 Banjo;89 Fiddle|country
+Take On Me|a-ha|A major|169|1|210 Synth riff;84 Bass|80s
+Tetris Theme|Korobeiniki|A minor|150|25|166 Melody;85 Bass;61 Accordion version|video game russian nintendo
+The Final Countdown|Europe|F# minor|118|17|137 Synth fanfare;75 Guitar|80s
+The Imperial March|John Williams, Star Wars|G minor|103|31|132 Brass melody;107 Strings;125 Tuba|movie darth vader
+The Scientist|Coldplay|F major|73|8|6 Piano chords;102 Strings
+Thinking Out Loud|Ed Sheeran|D major|79|16|71 Guitar;43 Organ;80 Bass|wedding
+Three Little Birds|Bob Marley|A major|74|41|43 Organ;80 Bass;73 Guitar chops|reggae kids
+Thriller|Michael Jackson|C# minor|118|12|84 Bass line;137 Synth brass;59 Spooky organ|halloween scary
+Thunder|Imagine Dragons|C major|84|13|166 Vocal-style hook;88 Bass
+Tiny Dancer|Elton John|C major|73|8|2 Piano;66 Guitar;101 Strings
+Titanium|David Guetta and Sia|Eb major|126|10|71 Guitar riff;201 Dance chords;202 Bass
+Uptown Funk|Mark Ronson and Bruno Mars|D minor|115|3|130 Horn hits;83 Bass;73 Guitar
+Viva la Vida|Coldplay|Ab major|138|1|101 String riff;41 Bell;114 Choir
+Wake Me Up|Avicii|B minor|124|10|66 Guitar;199 Dance lead;84 Bass
+We Will Rock You|Queen|E minor|81|17|75 Guitar solo;114 Crowd voices
+What a Wonderful World|Louis Armstrong|F major|72|19|101 Strings;121 Trumpet;29 Vibraphone
+Wonderwall|Oasis|F# minor|87|3|66 Guitar;92 Cello
+Yellow|Coldplay|B major|87|17|74 Lead guitar;66 Strummed guitar
+Yesterday|The Beatles|F major|97|2|66 Guitar;104 String quartet;92 Cello line
+You've Got a Friend in Me|Randy Newman, Toy Story|Eb major|116|22|8 Piano;151 Clarinet;79 Bass|movie disney pixar kids
+Your Song|Elton John|Eb major|64|7|1 Piano;101 Strings;98 Harp
+Zelda's Lullaby|Koji Kondo, The Legend of Zelda|G major|110|27|164 Ocarina melody;98 Harp;102 Strings|video game nintendo
+Zombie|The Cranberries|E minor|84|17|76 Guitar;71 Clean guitar;81 Bass`;
 // Everyday words that should find a tone even though they are not in its name.
 const ALIAS=[
 [/E\.PIANO|ELEC\.PIANO/,'electric piano keys rhodes wurlitzer soul'],[/ELEC\.|E\.G\./,'electric'],[/E\.G\./,'electric grand'],[/^FM /,'80s eighties ballad dx7'],[/60'S/,'60s sixties vintage retro'],
@@ -151,6 +279,7 @@ DATA.forEach(([cat,s],c)=>s.split('|').forEach(x=>{const gm=cat=='GM tones',name
 // Songs carry ids from 1001 and dance patterns from 2001, so one favorites list can hold all three kinds.
 const build=(D,k)=>{const L=[];D.forEach(([cat,s],c)=>s.split('|').forEach(x=>{const[a,extra='']=x.split('^'),[name,note='']=a.split('~');L.push({n:k*1000+L.length+1,num:L.length+1,k,c,cat,name,note,w:norm(name).split(' '),a:norm(cat+' '+note+' '+extra).split(' ')})}));return L};
 const SETS=[{L:T,D:DATA,label:'Sounds',one:'tone'},{L:build(SONGS,1),D:SONGS,label:'Built-in songs',one:'song'},{L:build(DANCE,2),D:DANCE,label:'Dance patterns',one:'pattern'},{L:build(RHYTHMS,3),D:RHYTHMS,label:'Rhythms',one:'rhythm'}],MODES=['tone','song','dance','rhythm'];
+const POP=POPULAR.split('\n').map((l,i)=>{const[name,cat,key,bpm,rh,p,x='']=l.split('|');return{n:i,num:-1,k:1,name,cat,key,bpm:+bpm||null,rh:+rh,picks:p.split(';').map(q=>{const j=q.indexOf(' ');return{n:+q.slice(0,j),part:q.slice(j+1),why:''}}),w:norm(name).split(' '),a:norm(cat+' '+x).split(' ')}});
 const N=T.length,item=n=>SETS[Math.floor(n/1000)]?.L[n%1000-1],shown=t=>t.k?String(t.num).padStart(2,'0'):pad(t.num);
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let fav=new Set(read('lk-fav',[])),at=[+read('lk-cur',1)||1,+read('lk-cur1',1001),+read('lk-cur2',2001),+read('lk-cur3',3001)].map((n,k)=>item(n)?.k===k?n:k*1000+1),kind=0,from=at[0],view='all',col=null,queue=[];
@@ -220,7 +349,7 @@ async function find(q){q=q.trim();if(!q)return;setMode('song');kind=0;lcd();$('q
 function setup(d){const t=T[d.picks[0].n-1],b=d.rhythm&&item(d.rhythm.n),s=d.tr,go=(n,l,v,x)=>`<li><button data-pick="${n}"><b><small>${l}</small>${v}</b><span>${x}</span></button></li>`,no=(l,v,x)=>`<li><div><b><small>${l}</small>${v}</b><span>${x}</span></div></li>`;
  if(!('rhythm' in d))return'';
  return`<h2>Set up the keyboard<span>in this order</span></h2><ol class="set">`+go(t.n,'Sound',shown(t),`<strong>${esc(t.name)}</strong>Press HOME, then dial to ${t.num}`)
- +(b?go(b.n,'Rhythm',shown(b),`<strong>${esc(b.name)}</strong>Press RHYTHM, then dial to ${b.num}<em>${esc(d.rhythm.why)}</em>`):no('Rhythm','None','<strong>Play it without a rhythm</strong>No built-in beat suits this one'))
+ +(b?go(b.n,'Rhythm',shown(b),`<strong>${esc(b.name)}</strong>Press RHYTHM, then dial to ${b.num}${d.rhythm.why?`<em>${esc(d.rhythm.why)}</em>`:''}`):no('Rhythm','None','<strong>Play it without a rhythm</strong>No built-in beat suits this one'))
  +(d.bpm?no('Tempo',d.bpm,`<strong>${b?'Press TEMPO, then dial to '+d.bpm:'About '+d.bpm+' beats a minute'}</strong><em>To practice, start near ${Math.max(20,Math.round(d.bpm*.7))}</em>`):no('Tempo','By ear',b?'<strong>Press TEMPO and adjust to taste</strong>':'<strong>Go at your own pace</strong>'))
  +(s?no('Transpose',s.by>0?'+'+s.by:s.by<0?'−'+-s.by:'0',s.by?`<strong>Play in ${s.play}, hear ${s.real}</strong>Press FUNCTION, use the arrow buttons to find Transpose, then dial<em>Set it back to 0 for your next song</em>`:`<strong>Play in ${s.real}</strong>This key is easy already, so leave Transpose at 0`):no('Transpose','0','<strong>Key not known</strong>Leave Transpose at 0'))
  +`</ol><div class="tip"><p>${b?'Press ACMP to play the chords with your left hand, then start/stop to begin. ':''}To keep this on the keyboard, press MY SETUP, then SAVE, YES and OK.</p></div>`}
@@ -229,22 +358,46 @@ function drawSong(R){$('clr').hidden=!$('q').value;
  else if(song?.err)R.innerHTML=`<div class="msg" role="status"><p>${esc(song.err)}</p></div>`;
  else if(song?.d){const d=song.d;R.innerHTML=`<div class="song"><p class="nm">${esc(d.title)}</p><p class="by">${esc(d.artist)}</p></div>${setup(d)}<h2>Sounds by part<span>best first</span></h2>`+d.picks.map(p=>row(T[p.n-1],p.part+(p.why?': '+p.why:''))).join('')
   +(d.others.length?`<h2>Meant a different song?</h2>`+d.others.map(o=>`<button class="ask" data-song="${esc((o.title+' '+o.artist).trim())}">${esc(o.title)}${o.artist?', '+esc(o.artist):''}</button>`).join(''):'')
-  +`<div class="tip"><p>These are Claude's suggestions from what it knows of the recording. The tempo and key can be off, so trust your ears.</p></div>`}
+  +`<div class="tip"><p>${esc(d.rough?`Matched to the style (${d.rough}), not to this exact recording. Try each sound and keep the one you like.`:(d.lib?'These are suggestions based on the best-known recording.':"These are Claude's suggestions from what it knows of the recording.")+' The tempo and key can be off, so trust your ears.')}</p></div>`}
  spy(true)}
+const popD=t=>({v:2,lib:1,title:t.name,artist:t.cat,picks:t.picks,rhythm:t.rh?{n:3000+t.rh,why:''}:null,bpm:t.bpm,tr:shift(t.key),others:[]});
+const popRows=l=>l.map(t=>`<button class="ask" data-pop="${t.n}">${esc(t.name)}<small>${esc(t.cat)}</small></button>`).join('');
+const popGroup=(l,max)=>l.length?`<h2>Popular songs<span>${l.length>max?`first ${max} of ${l.length}`:l.length}</span></h2>`+popRows(l.slice(0,max)):'';
+function openSong(d){setMode('song');ctl?.abort();ctl=null;kind=0;lcd();$('q').blur();$('q').value=d.title;song={d};draw();$('list').scrollTop=0}
+// Songs outside the library: Apple's public song search names the song and its style, and the style picks the sounds.
+const STYLES=[
+[/christmas|holiday/i,'2 Piano;37 Bells;101 Strings',14],[/metal|hard rock/i,'76 Guitar;81 Bass;2 Piano',17],[/hip.?hop|rap/i,'20 Keys;88 Bass;208 Pad',13],[/r&b|soul|funk/i,'15 Keys;43 Organ;130 Horns;80 Bass',16],
+[/country|bluegrass|americana/i,'66 Guitar;89 Fiddle;262 Banjo;2 Piano',59],[/reggae|ska|dancehall/i,'43 Organ;73 Guitar chops;80 Bass',41],[/dance|electronic|house|techno|dubstep|edm/i,'199 Dance lead;201 Dance chords;202 Bass;5 Piano',10],
+[/jazz|vocal|big band/i,'2 Piano;29 Vibraphone;145 Sax;79 Bass',22],[/blues/i,'2 Piano;63 Harmonica;74 Guitar;43 Organ',18],[/classical|opera|instrumental/i,'1 Piano;101 Strings;155 Flute',0],
+[/video game/i,'166 Melody;167 Harmony;85 Bass',0],[/soundtrack|score|musical/i,'1 Piano;101 Strings;127 French horn;114 Choir',0],[/christian|gospel|worship/i,'2 Piano;43 Organ;114 Choir;208 Pad',8],
+[/latin|salsa|m.sica|urbano|regional/i,'65 Guitar;2 Piano;121 Trumpet;61 Accordion',36],[/new age|ambient|meditation/i,'208 Soft pad;6 Piano;98 Harp;213 Space choir',0],[/folk|singer|acoustic/i,'66 Guitar;2 Piano;92 Cello',2],
+[/children|kids|disney/i,'2 Piano;37 Bells;155 Flute;33 Marimba',14],[/k-pop|j-pop|anime/i,'212 Synth chords;2 Piano;101 Strings;84 Bass',10],[/alternative|indie|punk|grunge/i,'71 Guitar;75 Loud guitar;2 Piano;81 Bass',15],[/rock/i,'74 Guitar;2 Piano;51 Organ;81 Bass',17],[/./,'2 Piano;210 Synth chords;101 Strings;80 Bass',14]];
+let webHits=[],webTimer;const webSeen=new Map();
+const webD=h=>{const[,p,rh]=STYLES.find(x=>x[0].test(h.style));return{v:2,lib:1,rough:h.style,title:h.title,artist:h.artist,picks:p.split(';').map(q=>{const j=q.indexOf(' ');return{n:+q.slice(0,j),part:q.slice(j+1),why:''}}),rhythm:rh?{n:3000+rh,why:''}:null,bpm:null,tr:null,others:[]}};
+function online(q,pop){clearTimeout(webTimer);if(q.length<3)return;const box=document.createElement('div');$('rows').append(box);
+ const show=l=>{if(!box.isConnected)return;webHits=l.filter(h=>!pop.some(t=>norm(t.name)==norm(h.title)&&norm(h.artist).split(' ')[0]==norm(t.cat).split(' ')[0]));
+  box.innerHTML=webHits.length?`<h2>More songs<span>matched by style</span></h2>`+webHits.map((h,i)=>`<button class="ask" data-web="${i}">${esc(h.title)}<small>${esc(h.artist)}, ${esc(h.style)}</small></button>`).join(''):''};
+ if(webSeen.has(q))return show(webSeen.get(q));
+ box.innerHTML='<div class="msg" role="status"><p>Looking for more songs…</p></div>';
+ webTimer=setTimeout(async()=>{try{const r=await fetch('https://itunes.apple.com/search?media=music&entity=song&explicit=No&limit=25&country=US&term='+encodeURIComponent(q.slice(0,100)));if(!r.ok)throw 0;
+  const seen=new Set(),l=[];for(const x of(await r.json()).results||[]){if(!x.trackName||x.trackExplicitness=='explicit')continue;const h={title:String(x.trackName).slice(0,120),artist:String(x.artistName||'').slice(0,90),style:String(x.primaryGenreName||'Pop').slice(0,40)},k=norm(h.title.replace(/[([].*/,'')+' '+h.artist);if(seen.has(k))continue;seen.add(k);l.push(h);if(l.length==10)break}
+  webSeen.set(q,l);show(l)}catch(e){if(box.isConnected)box.innerHTML='<div class="msg"><p>Could not reach the wider song search. Check the internet connection. The lists here still work.</p></div>'}},600)}
+
 const pastRows=()=>past.map(p=>`<button class="ask" data-song="${esc(p.q)}">${esc(p.d.title)}${p.d.artist?', '+esc(p.d.artist):''}</button>`).join('');
 function setMode(m){if(m==mode)return;ctl?.abort();ctl=null;mode=m;song=null;view='all';$('q').value='';kind=MODES.indexOf(m);from=cur();
  ['mt','ms','md','mr'].forEach((b,i)=>$(b).setAttribute('aria-pressed',i==kind));$('go').hidden=true;
- const p=['Search a sound, a mood or a number','Search a built-in song or composer','Search a style or a number','Search a rhythm, a style or a number'][kind];$('q').placeholder=p;$('q').setAttribute('aria-label',p);chips();lcd()}
+ const p=['Search a sound, a mood or a number','Search any song or artist','Search a style or a number','Search a rhythm, a style or a number'][kind];$('q').placeholder=p;$('q').setAttribute('aria-label',p);chips();lcd()}
 const group=(t,rows,n)=>`<h2>${t}<span>${n??rows.length}</span></h2>`+rows.map(t=>row(t,1)).join('');
 function draw(){const q=$('q').value.trim(),R=$('rows'),m=MODES.indexOf(mode),S=SETS[m];if(song)return drawSong(R);$('clr').hidden=!q;
- if(q){const r=search(q,S.L),more=[0,1,2,3].filter(k=>k!=m).map(k=>[SETS[k],search(q,SETS[k].L,false)]).filter(x=>x[1].length),ask='';
-  R.innerHTML=(r.length?group(m?S.label:'Best matches',r):`<div class="msg"><p>${m==1?'That song is not one of the 60 built into the keyboard.':`No ${S.one} matches that.${m?'':" Try the instrument's family, a mood, or one of these."}`}</p>${m?'':tries()}</div>`)
-   +(m==1||!r.length?ask:'')+more.map(([s,l])=>group(s.label,l.slice(0,8),l.length>8?'first 8 of '+l.length:l.length)).join('')+(m!=1&&r.length?ask:'')}
+ if(q){let r=search(q,S.L,m!=1),pop=search(q,POP,false);if(m==1&&!r.length&&!pop.length){pop=search(q,POP);if(!pop.length)r=search(q,S.L)}const more=[0,1,2,3].filter(k=>k!=m).map(k=>[SETS[k],search(q,SETS[k].L,false)]).filter(x=>x[1].length),ask='';
+  R.innerHTML=(m==1?popGroup(pop,20):'')+(r.length?group(m?S.label:'Best matches',r):m==1&&pop.length?'':`<div class="msg"><p>${m==1?'That song is not in the lists here.':`No ${S.one} matches that.${m?'':" Try the instrument's family, a mood, or one of these."}`}</p>${m?'':tries()}</div>`)
+   +(m==1||!r.length?ask:'')+more.map(([s,l])=>group(s.label,l.slice(0,8),l.length>8?'first 8 of '+l.length:l.length)).join('')+(m!=1?popGroup(pop,5):'')+(m!=1&&r.length?ask:'');if(m==1)online(q,pop)}
  else if(view=='fav'){const g=SETS.map(s=>[s.label,s.L.filter(t=>fav.has(t.n))]).filter(x=>x[1].length);R.innerHTML=g.length?g.map(([l,r])=>group(l,r)).join(''):`<div class="msg"><p>Nothing starred yet. Tap the star beside any sound, song, pattern or rhythm and it will wait for you here.</p>${m?'':tries()}</div>`}
+ else if(view=='pop')R.innerHTML=popGroup(POP,999);
  else if(view=='past')R.innerHTML=past.length?`<h2>Songs you looked up<span>${past.length}</span></h2>`+pastRows():`<div class="msg"><p>Type any song above and tap Get setup. Your lookups are kept here for next time.</p></div>`;
  else R.innerHTML=S.D.map(([c],i)=>{const g=S.L.filter(t=>t.c==i);return`<section data-c="${i}"><h2>${c}<span>${shown(g[0])} to ${shown(g.at(-1))}</span></h2>${g.map(t=>row(t)).join('')}</section>`}).join('')+tip(m);
  spy(true)}
-function chips(){$('cats').innerHTML=`<button data-v="fav">Favorites</button>`+''+SETS[MODES.indexOf(mode)].D.map(([c],i)=>`<button data-v="${i}">${c}</button>`).join('');lit=null}
+function chips(){$('cats').innerHTML=`<button data-v="fav">Favorites</button>`+(mode=='song'?'<button data-v="pop">Popular</button>':'')+SETS[MODES.indexOf(mode)].D.map(([c],i)=>`<button data-v="${i}">${c}</button>`).join('');lit=null}
 let lit=null;
 function spy(force){let v='';if(browsing()){if(view!='all')v=view;else{v='0';const y=$('list').scrollTop+20;for(const s of $('rows').querySelectorAll('section'))if(s.offsetTop<=y)v=s.dataset.c}}
  if(v===lit&&!force)return;const moved=v!==lit;lit=v;for(const b of $('cats').children){const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);if(on&&moved)$('cats').scrollLeft=v==='0'?0:b.offsetLeft-$('cats').offsetLeft-60}}
@@ -258,9 +411,9 @@ const save=(n,on)=>{const d=col.doc('tone-'+n);(on?d.set({n}):d.delete()).catch(
 function toggle(n){const on=!fav.has(n);on?fav.add(n):fav.delete(n);keep('lk-fav',[...fav]);col?save(n,on):queue.push([n,on]);
  if(view=='fav'&&browsing())draw();else marks()}
 function marks(){for(const k of $('rows').querySelectorAll('.k'))k.lastElementChild.setAttribute('aria-pressed',fav.has(+k.dataset.n))}
-$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pick){pick(+b.dataset.pick);return}if(b.dataset.song){find(b.dataset.song);return}if(b.dataset.q){$('q').value=b.dataset.q;draw();$('list').scrollTop=0;return}
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.web){openSong(webD(webHits[+b.dataset.web]));return}if(b.dataset.pop){openSong(popD(POP[+b.dataset.pop]));return}if(b.dataset.pick){pick(+b.dataset.pick);return}if(b.dataset.song){find(b.dataset.song);return}if(b.dataset.q){$('q').value=b.dataset.q;draw();$('list').scrollTop=0;return}
  const n=+b.parentElement.dataset.n;if(b.className=='f')toggle(n);else{$('q').blur();pick(n)}};
-$('cats').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;const was=browsing()?view:'',own=v=='fav'||v=='past';ctl?.abort();ctl=null;song=null;$('q').value='';view=own&&was!=v?v:'all';draw();
+$('cats').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;const was=browsing()?view:'',own=isNaN(v);ctl?.abort();ctl=null;song=null;$('q').value='';view=own&&was!=v?v:'all';draw();
  $('list').scrollTop=own?0:$('rows').querySelector(`section[data-c="${v}"]`).offsetTop;spy()};
 $('go').onclick=()=>find($('q').value);
 ['mt','ms','md','mr'].forEach((b,i)=>$(b).onclick=()=>{if(mode==MODES[i]){ctl?.abort();ctl=null;song=null;view='all';$('q').value='';kind=i;lcd()}else setMode(MODES[i]);draw();$('list').scrollTop=0});
