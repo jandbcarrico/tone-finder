@@ -478,10 +478,10 @@ start(hot?.data);hot?.ready?.(d=>{if(d?.q||d?.view=='fav'||(d?.mode&&d.mode!='to
  c.onSnapshot(s=>{if(s.metadata?.fromCache)return;const first=!col;col=c;const server=new Set(s.docs.map(d=>+d.data().n).filter(n=>item(n)));
   if(first){for(const[n,on]of queue){save(n,on);on?server.add(n):server.delete(n)}queue=[]}
   fav=server;keep('lk-fav',[...fav]);view=='fav'&&browsing()?draw():marks()},()=>{})}catch(e){}})();
-}
 // A Home Screen app can stay open for days, so check for a newer version whenever it comes back into view.
 const BUILD='73a0469de3';
 async function fresh(){if(document.hidden||$('q').value||song)return;try{const r=await fetch('version.txt',{cache:'no-store'}),v=r.ok?(await r.text()).trim():'';if(!/^[0-9a-f]{10}$/.test(v)||v==BUILD||sessionStorage.getItem('lk-tried')==v)return;sessionStorage.setItem('lk-tried',v);location.reload()}catch(e){}}
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);
+}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
